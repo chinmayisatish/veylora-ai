@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Inter, Space_Grotesk } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({
@@ -7,10 +7,16 @@ const inter = Inter({
   variable: "--font-inter",
 });
 
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+});
+
 export const metadata: Metadata = {
-  title: "Veylora AI — See Through the Deception",
+  title: "Veylora AI — Digital Scam & Phishing Intelligence",
   description:
-    "Your AI-powered shield against digital scams. Check suspicious SMS, WhatsApp messages, emails, and website links before you act.",
+    "Enterprise-grade AI scam detection for everyday users. Verify suspicious SMS, WhatsApp messages, emails, and links in plain English before you act.",
 };
 
 export default function RootLayout({
@@ -19,8 +25,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={inter.variable}>
-      <body className="min-h-screen antialiased selection:bg-rose-600 selection:text-white">
+    <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
+      <body className="min-h-screen antialiased selection:bg-[#DC143C] selection:text-[#FFFAFB]">
         {children}
       </body>
     </html>

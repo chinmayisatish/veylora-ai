@@ -1,37 +1,53 @@
 @import "tailwindcss";
 
 :root {
-  --bg-primary: #090203;
-  --bg-secondary: #140407;
-  --card-bg: rgba(28, 6, 10, 0.85);
-  --card-border: rgba(225, 29, 72, 0.28);
-  --accent-red: #e11d48;
-  --accent-crimson: #dc2626;
+  --bg-base: #1c040a;
+  --bg-surface: #3e0814;
+  --bg-crimson: #620814;
+  --accent-primary: #dc143c;
+  --accent-bright: #ff304b;
+  --text-white: #fffafb;
+  --text-rose: #dcaab4;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-primary);
-  color: #ffffff;
+  background-color: var(--bg-base);
+  color: var(--text-white);
 }
 
 body {
-  background-color: var(--bg-primary);
+  background-color: var(--bg-base);
   background-image:
-    radial-gradient(circle at 80% 15%, rgba(220, 38, 38, 0.16) 0%, transparent 45%),
-    radial-gradient(circle at 15% 55%, rgba(185, 28, 28, 0.12) 0%, transparent 45%),
-    radial-gradient(circle at 75% 85%, rgba(225, 29, 72, 0.12) 0%, transparent 45%);
-  color: #ffffff;
+    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(98, 8, 20, 0.45), transparent),
+    linear-gradient(180deg, #1c040a 0%, #24050c 50%, #1c040a 100%);
+  color: var(--text-white);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
 }
 
-.veylora-card {
-  background: linear-gradient(145deg, rgba(32, 7, 11, 0.92), rgba(16, 3, 6, 0.96));
-  border: 1px solid rgba(225, 29, 72, 0.28);
-  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 180, 190, 0.06);
+h1,
+h2,
+h3,
+.font-display {
+  font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
 }
 
-.veylora-glow {
-  box-shadow: 0 0 30px rgba(225, 29, 72, 0.35);
+.saas-surface {
+  background: linear-gradient(180deg, rgba(62, 8, 20, 0.48) 0%, rgba(28, 4, 10, 0.92) 100%);
+  border: 1px solid rgba(220, 170, 180, 0.14);
+  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+}
+
+.saas-surface-elevated {
+  background: linear-gradient(160deg, rgba(98, 8, 20, 0.36) 0%, rgba(28, 4, 10, 0.96) 100%);
+  border: 1px solid rgba(220, 20, 60, 0.32);
+  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+}
+
+.saas-grid-bg {
+  background-image:
+    linear-gradient(to right, rgba(220, 170, 180, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(220, 170, 180, 0.04) 1px, transparent 1px);
+  background-size: 40px 40px;
 }

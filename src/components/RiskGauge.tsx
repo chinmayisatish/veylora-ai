@@ -10,45 +10,49 @@ interface RiskGaugeProps {
 
 export function RiskGauge({ score, riskLevel }: RiskGaugeProps) {
   const clamped = Math.max(0, Math.min(100, score));
-  const radius = 58;
+  const radius = 54;
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference - (clamped / 100) * circumference;
 
   const badgeStyles: Record<RiskLevel, string> = {
-    CRITICAL: "bg-red-600 text-white border-red-400 shadow-[0_0_20px_rgba(220,38,38,0.6)]",
-    HIGH: "bg-rose-600/90 text-white border-rose-400/70 shadow-[0_0_16px_rgba(225,29,72,0.45)]",
-    MEDIUM: "bg-rose-950 text-rose-200 border-rose-500/60",
-    LOW: "bg-[#24090e] text-rose-100 border-rose-800/70",
+    CRITICAL: "bg-[#DC143C] text-[#FFFAFB] border-[#FF304B]",
+    HIGH: "bg-[#620814] text-[#FFFAFB] border-[#DC143C]",
+    MEDIUM: "bg-[#3E0814] text-[#FFFAFB] border-[#DCAAB4]/40",
+    LOW: "bg-[#1C040A] text-[#DCAAB4] border-[#DCAAB4]/25",
   };
 
   const strokeColor =
     riskLevel === "CRITICAL"
-      ? "#ef4444"
+      ? "#FF304B"
       : riskLevel === "HIGH"
-        ? "#e11d48"
+        ? "#DC143C"
         : riskLevel === "MEDIUM"
-          ? "#fb7185"
-          : "#fda4af";
+          ? "#DCAAB4"
+          : "#DCAAB4";
 
   return (
-    <div className="flex flex-col items-center justify-center rounded-2xl border border-rose-900/50 bg-[#120306]/90 p-6">
-      <div className="relative flex h-40 w-40 items-center justify-center">
-        <svg className="h-full w-full -rotate-90" viewBox="0 0 140 140" aria-hidden="true">
+    <div className="flex h-full flex-col items-center justify-center rounded-xl border border-[#DCAAB4]/15 bg-[#1C040A]/90 p-6">
+      <div className="text-[11px] font-semibold tracking-[0.16em] text-[#DCAAB4]/80 uppercase">
+        Threat Score
+      </div>
+
+      <div className="relative mt-4 flex h-36 w-36 items-center justify-center">
+        <svg className="h-full w-full -rotate-90" viewBox="0 0 132 132" aria-hidden="true">
           <circle
-            cx="70"
-            cy="70"
+            cx="66"
+            cy="66"
             r={radius}
             fill="none"
-            stroke="rgba(136, 19, 55, 0.35)"
-            strokeWidth="12"
+            stroke="rgba(220, 170, 180, 0.12)"
+            strokeWidth="10"
           />
           <circle
-            cx="70"
-            cy="70"
+            cx="66"
+            cy="66"
             r={radius}
             fill="none"
             stroke={strokeColor}
-            strokeWidth="12"
+            strokeWidth="10"
             strokeLinecap="round"
             strokeDasharray={circumference}
             strokeDashoffset={dashOffset}
@@ -56,15 +60,15 @@ export function RiskGauge({ score, riskLevel }: RiskGaugeProps) {
           />
         </svg>
         <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-          <span className="text-4xl font-extrabold tracking-tight text-white">
+          <span className="font-display text-4xl font-bold tracking-tight text-[#FFFAFB]">
             {clamped}
           </span>
-          <span className="text-xs font-medium text-rose-200/70">/ 100</span>
+          <span className="text-xs font-medium text-[#DCAAB4]/70">of 100</span>
         </div>
       </div>
 
       <span
-        className={`mt-3 inline-flex items-center rounded-full border px-4 py-1 text-xs font-bold tracking-wider uppercase ${badgeStyles[riskLevel]}`}
+        className={`mt-4 inline-flex items-center rounded-md border px-3.5 py-1 text-xs font-semibold tracking-wider uppercase ${badgeStyles[riskLevel]}`}
       >
         {riskLevel} RISK
       </span>
