@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+:root {
+  --bg-primary: #090203;
+  --bg-secondary: #140407;
+  --card-bg: rgba(28, 6, 10, 0.85);
+  --card-border: rgba(225, 29, 72, 0.28);
+  --accent-red: #e11d48;
+  --accent-crimson: #dc2626;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: #ffffff;
+}
+
+body {
+  background-color: var(--bg-primary);
+  background-image:
+    radial-gradient(circle at 80% 15%, rgba(220, 38, 38, 0.16) 0%, transparent 45%),
+    radial-gradient(circle at 15% 55%, rgba(185, 28, 28, 0.12) 0%, transparent 45%),
+    radial-gradient(circle at 75% 85%, rgba(225, 29, 72, 0.12) 0%, transparent 45%);
+  color: #ffffff;
+  font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
+  overflow-x: hidden;
+}
+
+.veylora-card {
+  background: linear-gradient(145deg, rgba(32, 7, 11, 0.92), rgba(16, 3, 6, 0.96));
+  border: 1px solid rgba(225, 29, 72, 0.28);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 180, 190, 0.06);
+}
+
+.veylora-glow {
+  box-shadow: 0 0 30px rgba(225, 29, 72, 0.35);
+}
