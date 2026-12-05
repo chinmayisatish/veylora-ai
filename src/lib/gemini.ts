@@ -45,7 +45,7 @@ function getGeminiModel() {
     return null;
   }
   const genAI = new GoogleGenerativeAI(apiKey);
-  const modelName = process.env.GEMINI_MODEL?.trim() || "gemini-2.5-flash";
+  const modelName = process.env.GEMINI_MODEL?.trim() || "gemini-3.5-flash-lite";
   return genAI.getGenerativeModel({
     model: modelName,
     systemInstruction: SYSTEM_INSTRUCTION,
