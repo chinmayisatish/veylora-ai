@@ -1,26 +1,27 @@
 @import "tailwindcss";
 
 :root {
-  --bg-base: #1c040a;
-  --bg-surface: #3e0814;
-  --bg-crimson: #620814;
-  --accent-primary: #dc143c;
-  --accent-bright: #ff304b;
-  --text-white: #fffafb;
-  --text-rose: #dcaab4;
+  --bg-black: #090909;
+  --bg-burgundy: #19070d;
+  --wine-red: #650d20;
+  --blood-red: #b51235;
+  --crimson: #e11d3f;
+  --dark-glass: #181316;
+  --muted-border: #34252b;
+  --text-white: #f5f0f1;
 }
 
 html {
   scroll-behavior: smooth;
-  background-color: var(--bg-base);
+  background-color: var(--bg-black);
   color: var(--text-white);
 }
 
 body {
-  background-color: var(--bg-base);
+  background-color: var(--bg-black);
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgba(98, 8, 20, 0.45), transparent),
-    linear-gradient(180deg, #1c040a 0%, #24050c 50%, #1c040a 100%);
+    radial-gradient(ellipse 70% 45% at 75% 0%, rgba(101, 13, 32, 0.28), transparent 65%),
+    radial-gradient(ellipse 60% 40% at 15% 100%, rgba(181, 18, 53, 0.14), transparent 60%);
   color: var(--text-white);
   font-family: var(--font-inter), system-ui, -apple-system, sans-serif;
   overflow-x: hidden;
@@ -33,21 +34,54 @@ h3,
   font-family: var(--font-display), var(--font-inter), system-ui, sans-serif;
 }
 
-.saas-surface {
-  background: linear-gradient(180deg, rgba(62, 8, 20, 0.48) 0%, rgba(28, 4, 10, 0.92) 100%);
-  border: 1px solid rgba(220, 170, 180, 0.14);
-  box-shadow: 0 16px 40px -12px rgba(0, 0, 0, 0.55);
+.glass-panel {
+  background: linear-gradient(155deg, rgba(24, 19, 22, 0.88) 0%, rgba(14, 9, 11, 0.94) 100%);
+  border: 1px solid #34252b;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 14px 36px -12px rgba(0, 0, 0, 0.75);
 }
 
-.saas-surface-elevated {
-  background: linear-gradient(160deg, rgba(98, 8, 20, 0.36) 0%, rgba(28, 4, 10, 0.96) 100%);
-  border: 1px solid rgba(220, 20, 60, 0.32);
-  box-shadow: 0 20px 50px -15px rgba(0, 0, 0, 0.65);
+.glass-panel-crimson {
+  background: linear-gradient(155deg, rgba(25, 7, 13, 0.9) 0%, rgba(12, 7, 9, 0.96) 100%);
+  border: 1px solid rgba(225, 29, 63, 0.32);
+  backdrop-filter: blur(16px);
+  box-shadow:
+    0 18px 44px -14px rgba(0, 0, 0, 0.85),
+    0 0 28px -12px rgba(225, 29, 63, 0.28);
 }
 
-.saas-grid-bg {
+.cyber-grid {
   background-image:
-    linear-gradient(to right, rgba(220, 170, 180, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(220, 170, 180, 0.04) 1px, transparent 1px);
-  background-size: 40px 40px;
+    linear-gradient(to right, rgba(245, 240, 241, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 240, 241, 0.03) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@keyframes radar-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes scan-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 0.9;
+    transform: scale(1.02);
+  }
+}
+
+.animate-radar {
+  animation: radar-spin 8s linear infinite;
+}
+
+.animate-scan-pulse {
+  animation: scan-pulse 3.2s ease-in-out infinite;
 }

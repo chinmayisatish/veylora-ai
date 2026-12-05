@@ -14,9 +14,9 @@ const spaceGrotesk = Space_Grotesk({
 });
 
 export const metadata: Metadata = {
-  title: "Veylora AI — Digital Scam & Phishing Intelligence",
+  title: "Veylora AI — Intelligent Protection. Beyond Detection.",
   description:
-    "Enterprise-grade AI scam detection for everyday users. Verify suspicious SMS, WhatsApp messages, emails, and links in plain English before you act.",
+    "Dark luxury AI cybersecurity command centre. Detect phishing, scams, and malicious URLs before you act.",
 };
 
 export default function RootLayout({
@@ -26,7 +26,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`${inter.variable} ${spaceGrotesk.variable}`}>
-      <body className="min-h-screen antialiased selection:bg-[#DC143C] selection:text-[#FFFAFB]">
+      <body className="min-h-screen antialiased selection:bg-[#E11D3F] selection:text-[#F5F0F1]">
         {children}
       </body>
     </html>
